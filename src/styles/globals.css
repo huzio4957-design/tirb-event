@@ -2,13 +2,23 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
+    /* Gold/Bronze from TIRB logo */
+    --color-primary: #D4AF37;
+    --color-primary-light: #E5C158;
+    --color-primary-dark: #B8860B;
+    --color-primary-content: #0A0A0A;
+    /* Dark elegant background matching logo */
+    --color-complementary: #0A0A0A;
+    --color-surface: #141414;
+    --color-surface-light: #1F1F1F;
+    /* Accent gold gradient colors */
+    --color-gold: #D4AF37;
+    --color-gold-light: #F0D875;
+    --color-gold-dark: #8B6914;
     --background-image-noise: linear-gradient(
             to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
+            color-mix(in oklab, var(--color-complementary) 0%, transparent),
+            color-mix(in oklab, var(--color-complementary) 100%, transparent)
         ),
         url('/images/noise.png');
 }
@@ -56,17 +66,26 @@
     }
 
     .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
+        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-all;
         padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
         font-size: var(--btn-font-size, 0.875rem);
         border-radius: var(--btn-border-radius, 0.25rem);
 
         &:hover {
-            @apply bg-primary/85;
+            @apply bg-primary-light shadow-lg;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
         }
 
         &:disabled {
-            @apply text-gray-400 bg-gray-700;
+            @apply text-gray-500 bg-gray-800;
+        }
+    }
+
+    .btn-outline {
+        @apply bg-transparent border-2 border-primary text-primary;
+
+        &:hover {
+            @apply bg-primary text-primary-content;
         }
     }
 
@@ -74,5 +93,27 @@
         --btn-font-size: 1.125rem;
         --btn-px: 1.5rem;
         --btn-py: 1.125rem;
+    }
+
+    .card {
+        @apply rounded-xl p-6 transition-all duration-300;
+        background: linear-gradient(135deg, rgba(20, 20, 20, 0.9) 0%, rgba(31, 31, 31, 0.8) 100%);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+
+        &:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.1);
+        }
+    }
+
+    .gold-text {
+        background: linear-gradient(135deg, #F0D875 0%, #D4AF37 50%, #B8860B 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .gold-border {
+        border: 1px solid rgba(212, 175, 55, 0.3);
     }
 }

@@ -3,23 +3,22 @@ import Logo from '../components/Logo.astro';
 
 const navItems = [
     { linkText: 'Home', href: '/' },
-    { linkText: 'Revalidation', href: '/revalidation' },
-    { linkText: 'Image CDN', href: '/image-cdn' },
-    { linkText: 'Edge Function', href: '/edge' },
-    { linkText: 'Blobs', href: '/blobs' }
+    { linkText: 'Services', href: '#services' },
+    { linkText: 'Contact', href: '#contact' }
 ];
 ---
 
 <nav class="flex flex-wrap items-center gap-4 pt-6 pb-16 sm:pt-12 sm:pb-24">
-    <a href="/">
+    <a href="/" class="flex items-center gap-3 no-underline hover:opacity-100">
         <Logo />
+        <span class="font-bold text-lg hidden sm:inline text-primary">TIRB Events</span>
     </a>
     {
         !!navItems?.length && (
-            <ul class="flex flex-wrap gap-x-4 gap-y-1">
+            <ul class="flex flex-wrap gap-x-2 gap-y-1 ml-auto">
                 {navItems.map((item) => (
                     <li>
-                        <a href={item.href} class="inline-block px-1.5 py-1 sm:px-3 sm:py-2">
+                        <a href={item.href} class="inline-block px-3 py-2 sm:px-4 sm:py-2 text-gray-300 no-underline hover:text-primary transition-colors font-medium">
                             {item.linkText}
                         </a>
                     </li>
